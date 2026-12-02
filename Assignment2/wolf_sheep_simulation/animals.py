@@ -13,7 +13,7 @@ class Sheep:
 
     def move(self):
         if not self.is_alive:
-            return None  # rip :(
+            return None
 
         direction = random.choice(["up", "down", "left", "right"])
 
