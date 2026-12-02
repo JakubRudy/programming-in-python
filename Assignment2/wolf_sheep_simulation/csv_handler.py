@@ -9,13 +9,10 @@ def save_csv(history, filename):
     ) as file:
         writer = csv.writer(file)
 
-        writer.writerow(["round_number",
-                         "alive_sheep"])
-
         for snapshot in history:
             alive_count = 0
 
-            for sheep_position in snapshot["sheep_position"]:
+            for sheep_position in snapshot["sheep_pos"]:
                 if sheep_position is not None:
                     alive_count += 1
 

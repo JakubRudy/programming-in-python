@@ -1,7 +1,8 @@
-import random
 import math
+import random
 
 from settings import SHEEP_MOVE_DISTANCE, WOLF_MOVE_DISTANCE
+
 
 class Sheep:
     def __init__(self, number, x, y):
@@ -12,7 +13,7 @@ class Sheep:
 
     def move(self):
         if not self.is_alive:
-            return None # rip :(
+            return None  # rip :(
 
         direction = random.choice(["up", "down", "left", "right"])
 

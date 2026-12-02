@@ -41,7 +41,6 @@ class Simulation:
 
         self.history = []
 
-
     def count_alive_sheep(self):
         alive_sheep_count = 0
 
@@ -50,7 +49,6 @@ class Simulation:
                 alive_sheep_count += 1
 
         return alive_sheep_count
-
 
     def find_closest_sheep(self):
         closest_sheep = None
@@ -67,22 +65,21 @@ class Simulation:
         return closest_sheep
 
     def create_snapshot(self):
-        sheep_positions = []
+        sheep_pos = []
 
         for sheep in self.sheep_list:
             if sheep.is_alive:
-                sheep_positions.append([sheep.x, sheep.y])
+                sheep_pos.append([sheep.x, sheep.y])
             else:
-                sheep_positions.append(None)
+                sheep_pos.append(None)
 
         snapshot = {
             "round_no": self.round_no,
-            "wolf_position": [self.wolf.x, self.wolf.y],
-            "sheep_position": sheep_positions
+            "wolf_pos": [self.wolf.x, self.wolf.y],
+            "sheep_pos": sheep_pos
         }
 
         return snapshot
-
 
     def run_round(self):
         self.round_no += 1
@@ -110,7 +107,6 @@ class Simulation:
             "target_number": target_number,
             "alive_sheep": self.count_alive_sheep()
         }
-
 
     def run(self):
         print("-----simulation start-----")
@@ -142,10 +138,6 @@ class Simulation:
 
         save_csv(self.history, "alive.csv")
         print("csv file saved")
-
-
-
-
 
     def display_round_status(self, result):
         print(f"\nRound: {result['round_number']}")
