@@ -9,6 +9,9 @@ from settings import (
     WOLF_START_POSITION
 )
 
+from json_handler import save_json
+from csv_handler import save_csv
+
 class Simulation:
     def __init__(self):
         self.wolf = Wolf(
@@ -133,6 +136,12 @@ class Simulation:
             print("Simulation ended: the wolf has eaten all the sheep.")
         elif self.round_no >= self.max_rounds:
             print("Simulation ended: the sheep survived the round limit.")
+
+        save_json(self.history, "pos.json")
+        print("json file saved")
+
+        save_csv(self.history, "alive.csv")
+        print("csv file saved")
 
 
 
